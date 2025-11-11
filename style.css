@@ -1,0 +1,1226 @@
+/* ================================
+   TABLE OF CONTENTS
+   1. Global Styles & Reset
+   2. Navigation
+   3. Hero Section (Homepage)
+   4. Filter Bar
+   5. Agents Grid & Cards
+   6. Weapons Grid & Cards
+   7. Maps Grid & Cards
+   8. Modal/Popup
+   9. Responsive Design
+   10. Scrollbar
+===================================*/
+
+/* ================================
+   1. GLOBAL STYLES & RESET
+===================================*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  background-color: #0f1923;
+  color: #fff;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Smooth scrolling and anchor offset for fixed navbar */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* adjust if navbar height changes */
+}
+
+/* Auth buttons styles */
+.auth-btn {
+  padding: 8px 16px !important;
+  border-radius: 4px !important;
+  font-weight: 600 !important;
+  transition: all 0.3s ease !important;
+}
+
+.login-btn {
+  background-color: transparent !important;
+  border: 2px solid #ff4655 !important;
+  color: #ff4655 !important;
+}
+
+.login-btn:hover {
+  background-color: #ff4655 !important;
+  color: #fff !important;
+}
+
+.register-btn {
+  background-color: #ff4655 !important;
+  border: 2px solid #ff4655 !important;
+  color: #fff !important;
+}
+
+.register-btn:hover {
+  background-color: #e63e4c !important;
+  border-color: #e63e4c !important;
+}
+
+.verify-btn {
+  background-color: #ffd100 !important;
+  border: 2px solid #ffd100 !important;
+  color: #0f1923 !important;
+}
+
+.verify-btn:hover {
+  background-color: #e6bc00 !important;
+  border-color: #e6bc00 !important;
+}
+
+.logout-btn {
+  background-color: #1f2937 !important;
+  border: 2px solid #374151 !important;
+  color: #fff !important;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background-color: #374151 !important;
+  border-color: #4b5563 !important;
+}
+
+/* About section styles */
+.about-section {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,70,85,0.06);
+  padding: 2rem;
+  border-radius: 12px;
+  margin: 2rem auto;
+  text-align: left;
+  max-width: 1100px;
+}
+
+.about-section h2 {
+  color: #ff4655;
+  margin-bottom: 0.75rem;
+}
+
+.about-content {
+  color: #dcdcdc;
+  font-size: 1rem;
+  line-height: 1.7;
+  max-height: 38vh; /* keep it reasonably sized and allow inner scroll */
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+/* scrollbar for about content */
+.about-content::-webkit-scrollbar { width: 8px; }
+.about-content::-webkit-scrollbar-thumb { background: #ff4655; border-radius: 10px; }
+
+/* Improve smoothness for scrolling inside About/Features */
+.about-content {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch; /* momentum scrolling on iOS */
+  scroll-snap-type: y proximity; /* snap paragraphs slightly for nicer reading */
+  scrollbar-gutter: stable;
+}
+
+.about-content > * {
+  scroll-snap-align: start;
+}
+
+.features-section {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Make feature cards transition smoothly when hovered or transformed */
+.feature-card {
+  will-change: transform, opacity;
+  transition: transform 360ms cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 360ms cubic-bezier(0.2, 0.8, 0.2, 1),
+              opacity 360ms ease;
+}
+
+/* Slightly stronger scrollbar visuals for the features area */
+.features-section ::-webkit-scrollbar {
+  width: 8px;
+}
+
+.features-section ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(255,70,85,0.9), rgba(255,70,85,0.6));
+  border-radius: 10px;
+}
+
+/* Small accessibility: reduce motion preference respect */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .feature-card { transition: none; }
+}
+
+/* FEATURES SECTION (About replacement) */
+.features-section {
+  /* dark background to match the rest of the site */
+  background: linear-gradient(135deg, #0f1923 60%, #1a2735);
+  padding: 4rem 0 5rem 0;
+}
+
+.features-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.features-header h2 {
+  font-size: 2.2rem;
+  color: #fff;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+.features-sub {
+  max-width: 800px;
+  margin: 0 auto;
+  color: #bfbfbf;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 2rem auto 0 auto;
+  padding: 0 1rem;
+}
+
+.feature-card {
+  background: #1a2735;
+  border-radius: 8px;
+  padding: 2rem 1.4rem;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  border: 1px solid rgba(255,70,85,0.03);
+}
+
+.feature-icon {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 1rem auto;
+  background: rgba(255,255,255,0.03);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  color: #fff;
+}
+
+/* Logo image inside feature-icon */
+.feature-icon .feature-logo {
+  max-width: 60%;
+  max-height: 60%;
+  object-fit: contain;
+  display: block;
+}
+
+.feature-card h3 {
+  color: #fff;
+  margin: 0.5rem 0;
+  font-size: 1.15rem;
+}
+
+.feature-card p {
+  color: #cfcfcf;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .feature-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .feature-grid { grid-template-columns: 1fr; }
+  .features-section { padding: 2.5rem 0; }
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  padding: 4rem 10%;
+  text-align: center;
+}
+
+.container h1 {
+  font-size: 2.5rem;
+  color: #ff4655;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+/* ================================
+   2. NAVIGATION
+===================================*/
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 4rem;
+  background-color: #111823;
+  border-bottom: 2px solid #ff4655;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.8rem;
+  color: #ff4655;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #d3d3d3;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #ff4655;
+}
+
+/* Dropdown Menu */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  background: #1c2530;
+  border: 1px solid #ff4655;
+  border-radius: 0.4rem;
+  top: 2rem;
+  right: 0;
+  min-width: 180px;
+  list-style: none;
+  z-index: 99;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dropdown-menu li:last-child {
+  border-bottom: none;
+}
+
+.dropdown-menu a {
+  display: block;
+  color: #fff;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.dropdown-menu a:hover {
+  background: #ff4655;
+}
+
+/* ================================
+   3. HERO SECTION (HOMEPAGE)
+===================================*/
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6rem 10%;
+  min-height: 90vh;
+  background: linear-gradient(135deg, #0f1923 60%, #1a2735);
+}
+
+.hero-content {
+  max-width: 600px;
+}
+
+.hero-content h2 {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #ff4655;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.hero-content p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #d3d3d3;
+  margin-bottom: 2rem;
+}
+
+/* Call-to-action Button */
+.btn {
+  display: inline-block;
+  background-color: #ff4655;
+  color: #fff;
+  padding: 0.9rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 0.4rem;
+  transition: background 0.3s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: #e03a49;
+  transform: translateY(-2px);
+}
+
+/* Hero Images */
+.hero-images {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-image img {
+  width: 450px;
+  max-width: 100%;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* ================================
+   4. FILTER BAR
+===================================*/
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+}
+
+.filter-bar label {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.filter-bar select {
+  background: #1a2735;
+  border: 1px solid #ff4655;
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  outline: none;
+  font-size: 0.95rem;
+  transition: border-color 0.3s ease;
+  cursor: pointer;
+  width: auto;
+  min-width: 150px;
+}
+
+.filter-bar select:hover,
+.filter-bar select:focus {
+  border-color: #ff8090;
+}
+
+/* ================================
+   5. AGENTS GRID & CARDS
+===================================*/
+.agents-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  padding-bottom: 3rem;
+}
+
+.agent-card {
+  background: #1a2735;
+  border: 2px solid #333;
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: center;
+  padding: 0.75rem;
+  cursor: pointer;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.agent-card:hover {
+  transform: scale(1.05);
+  border-color: #ff4655;
+}
+
+.agent-card img {
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+  height: 140px;
+  object-fit: contain;
+  width: 100%;
+}
+
+.agent-card h2 {
+  color: #fff;
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.agent-card .role {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: #ccc;
+}
+
+.agent-card .role img {
+  width: 20px;
+  height: 20px;
+}
+
+/* ================================
+   6. WEAPONS GRID & CARDS
+===================================*/
+.weapons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  justify-items: center;
+}
+
+.weapon-card {
+  background: #1a2735;
+  border: 1px solid #333;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.weapon-image {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 1rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+}
+
+.weapon-info {
+  text-align: left;
+  width: 100%;
+}
+
+.weapon-name {
+  color: #ff4655;
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.weapon-info p {
+  font-size: 0.95rem;
+  color: #d3d3d3;
+  margin: 0.3rem 0;
+}
+
+.weapon-stats {
+  list-style: none;
+  margin-top: 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+}
+
+.weapon-stats li {
+  font-size: 0.9rem;
+  color: #ccc;
+  margin: 0.25rem 0;
+}
+
+/* ================================
+   7. MAPS GRID & CARDS
+===================================*/
+.maps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  justify-items: center;
+  padding: 1rem 0;
+}
+
+.map-card {
+  background: #1a2735;
+  border: 1px solid #333;
+  border-radius: 1rem;
+  overflow: hidden;
+  width: 100%;
+  max-width: 450px;
+  display: flex;
+  flex-direction: column;
+}
+
+.map-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+}
+
+.map-content {
+  padding: 1.5rem;
+  text-align: left;
+}
+
+.map-name {
+  font-size: 1.5rem;
+  color: #ff4655;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+}
+
+.map-content p {
+  color: #ddd;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.map-content strong {
+  color: #ff8090;
+  font-weight: 600;
+}
+
+/* ================================
+   8. MODAL/POPUP
+===================================*/
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  padding: 1rem;
+}
+
+.modal[aria-hidden="false"] {
+  display: flex;
+  opacity: 1;
+}
+
+.modal-content {
+  position: relative;
+  background: linear-gradient(to bottom, #1a2735, #141414);
+  color: #fff;
+  border-radius: 14px;
+  width: 95%;
+  max-width: 900px;
+  padding: 2.5rem;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+  animation: modalPop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-y: auto;
+  max-height: 85vh;
+  scrollbar-width: thin;
+  scrollbar-color: #ff4655 #1a2735;
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Modal Header */
+.agent-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-bottom: 1px solid #333;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.agent-header img#agentPortrait {
+  width: 140px;
+  height: auto;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+.agent-summary {
+  flex: 1;
+  min-width: 180px;
+}
+
+.agent-summary h2 {
+  font-size: 1.8rem;
+  color: #ff4655;
+  margin-bottom: 0.3rem;
+}
+
+.agent-summary p {
+  color: #bfbfbf;
+  font-size: 1rem;
+}
+
+/* Close Button */
+.close {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  padding: 6px;
+}
+
+.close-icon {
+  width: 22px;
+  height: 22px;
+  filter: brightness(0) invert(1);
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.close-icon:hover {
+  transform: scale(1.25);
+  filter: invert(47%) sepia(80%) saturate(4263%) hue-rotate(339deg) brightness(98%) contrast(101%);
+}
+
+/* Modal Sections */
+.modal-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.agent-lore,
+.agent-abilities {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 70, 85, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: border-color 0.3s ease;
+}
+
+.agent-lore:hover,
+.agent-abilities:hover {
+  border-color: rgba(255, 70, 85, 0.4);
+}
+
+.agent-lore h3,
+.agent-abilities h3 {
+  color: #ff4655;
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.agent-lore p {
+  font-size: 1rem;
+  color: #f0f0f0;
+  line-height: 1.7;
+  letter-spacing: 0.2px;
+}
+
+/* Abilities List */
+#abilitiesList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.ability {
+  background: linear-gradient(145deg, #1a2735 0%, #111 100%);
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 1.25rem;
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.ability::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ff4655, transparent);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.ability:hover {
+  border-color: rgba(255, 70, 85, 0.5);
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(255, 70, 85, 0.15);
+}
+
+.ability:hover::before {
+  transform: scaleX(1);
+}
+
+.ability img {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  transition: transform 0.3s ease;
+}
+
+.ability:hover img {
+  transform: scale(1.1);
+}
+
+.ability h4 {
+  color: #fff;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.ability p {
+  color: #e0e0e0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* ================================
+   9. RESPONSIVE DESIGN
+===================================*/
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 1rem 2rem;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .hero-content h2 {
+    font-size: 2.5rem;
+  }
+
+  .hero-image img {
+    width: 350px;
+  }
+
+  .container {
+    padding: 3rem 6%;
+  }
+
+  .weapons-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+
+  .maps-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .agent-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .close {
+    top: 0.8rem;
+    right: 0.8rem;
+  }
+
+  .agent-summary h2 {
+    font-size: 1.5rem;
+  }
+
+  .modal-content {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 1rem 1.5rem;
+  }
+
+  .nav-links {
+    gap: 1rem;
+  }
+
+  .hero-content h2 {
+    font-size: 2rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+
+  .btn {
+    padding: 0.8rem 1.5rem;
+  }
+
+  .container {
+    padding: 2rem 1.5rem;
+  }
+
+  .container h1 {
+    font-size: 2rem;
+  }
+
+  .filter-bar {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .weapon-card {
+    max-width: 100%;
+  }
+
+  .weapon-image {
+    max-width: 100%;
+  }
+
+  .map-card img {
+    height: 200px;
+  }
+}
+
+@media (max-width: 500px) {
+  .agents-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ================================
+   10. SCROLLBAR CUSTOMIZATION
+===================================*/
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f1923;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #ff4655;
+  border-radius: 10px;
+}
+
+/* ================================
+   11. ERROR MESSAGES
+===================================*/
+.error-box {
+  background-color: rgba(255, 70, 85, 0.2);
+  border: 1px solid #ff4655;
+  padding: 1rem;
+  border-radius: 8px;
+  color: #fff;
+  max-width: 500px;
+  margin: 2rem auto;
+}
+/* ================================
+   12. ADDITIONAL RESPONSIVENESS FIXES
+===================================*/
+
+/* NAVBAR MOBILE FIX */
+@media (max-width: 700px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem 2rem;
+  }
+
+  .logo {
+    margin-bottom: 0.75rem;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: flex-start;
+  }
+}
+
+/* AGENTS GRID MOBILE IMPROVEMENT */
+@media (max-width: 480px) {
+  .agents-grid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .agent-card img {
+    height: 150px;
+  }
+
+  .agent-card h2 {
+    font-size: 1rem;
+  }
+}
+
+/* WEAPONS GRID RESPONSIVE */
+@media (max-width: 768px) {
+  .weapons-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .weapon-card {
+    padding: 1rem;
+  }
+
+  .weapon-name {
+    font-size: 1.1rem;
+  }
+
+  .weapon-image {
+    padding: 0.5rem;
+  }
+}
+
+/* MAPS PAGE RESPONSIVE */
+@media (max-width: 768px) {
+  .maps-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .map-card img {
+    height: 200px;
+  }
+
+  .map-content {
+    padding: 1rem;
+  }
+
+  .map-name {
+    font-size: 1.3rem;
+  }
+}
+
+/* MODAL SMALL SCREEN FIX */
+@media (max-width: 550px) {
+  .modal {
+    padding: 0.5rem;
+  }
+  
+  .modal-content {
+    width: 100%;
+    padding: 1.25rem;
+    max-height: 90vh;
+    border-radius: 12px;
+  }
+
+  .agent-header {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .agent-header img#agentPortrait {
+    width: 120px;
+    margin: 0 auto;
+  }
+
+  .agent-summary {
+    text-align: center;
+  }
+
+  .agent-summary h2 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .agent-summary p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .agent-lore,
+  .agent-abilities {
+    padding: 1.25rem;
+  }
+
+  #abilitiesList {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .ability {
+    padding: 1rem;
+  }
+
+  .ability img {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* FILTER BAR SCROLL FIX */
+@media (max-width: 500px) {
+  .filter-bar {
+    flex-direction: row;
+    justify-content: center;
+    gap: 1rem;
+    padding: 0.8rem;
+  }
+
+  .filter-bar select {
+    width: auto;
+    min-width: 150px;
+  }
+}
+
+/* HERO IMAGE SMALL DEVICES */
+@media (max-width: 400px) {
+  .hero-image img {
+    width: 280px;
+  }
+
+  .hero-content h2 {
+    font-size: 1.8rem;
+  }
+
+  .hero-content p {
+    font-size: 0.9rem;
+  }
+}
+
+/* ===== Navbar Styles ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0f1923;
+  padding: 18px 60px;
+  border-bottom: 3px solid #ff4655; /* Valorant red accent */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Logo */
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 2px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.logo .accent {
+  color: #ff4655;
+}
+
+/* Navigation Links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 32px;
+}
+
+.nav-links li a {
+  color: #e5e5e5;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* Hover & Active Effects */
+.nav-links li a:hover,
+.nav-links li a.active {
+  color: #ff4655;
+}
+
+.nav-links li a::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #ff4655;
+  transition: width 0.3s ease;
+}
+
+.nav-links li a:hover::after,
+.nav-links li a.active::after {
+  width: 100%;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    padding: 16px 20px;
+  }
+  .nav-links {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-top: 10px;
+  }
+}
